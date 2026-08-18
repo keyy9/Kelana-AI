@@ -7,13 +7,16 @@ Berisi fungsi-fungsi murni (pure functions) yang tidak menangani input/output pe
 # Daftar rekomendasi tempat per destinasi.
 # Jika destinasi tidak ditemukan, akan digunakan daftar default.
 RECOMMENDED_PLACES = {
-    "japan": ["Tokyo Tower", "Shibuya", "Mount Fuji"],
+    "japan": ["Tokyo Tower", "Mount Fuji", "Shibuya"],
     "indonesia": ["Bali Beach", "Borobudur Temple", "Mount Bromo"],
     "france": ["Eiffel Tower", "Louvre Museum", "Palace of Versailles"],
     "thailand": ["Grand Palace", "Phi Phi Islands", "Chiang Mai Old City"],
 }
 
 DEFAULT_PLACES = ["City Center", "Local Market", "Popular Landmark"]
+
+# Daftar moda transportasi yang tersedia untuk direkomendasikan ke pengguna.
+TRANSPORTATION_OPTIONS = ["Bus", "Train", "Flight"]
 
 
 def get_trip_category(budget):
@@ -59,3 +62,15 @@ def get_recommended_places(destination):
         places.append(place)
 
     return places
+
+
+def get_transportation_options():
+    """
+    Mengembalikan daftar (list) moda transportasi yang tersedia.
+    Menggunakan loop for untuk membangun list hasil.
+    """
+    options = []
+    for option in TRANSPORTATION_OPTIONS:
+        options.append(option)
+
+    return options

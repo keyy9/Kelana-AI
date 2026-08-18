@@ -62,8 +62,55 @@ Recommended Places
 - Mount Fuji
 ```
 
+## Sesi 3 — REST API dengan FastAPI
+
+Pada sesi ini, KelanaAI mulai "berkomunikasi" lewat web dengan REST API menggunakan **FastAPI**. Business logic di `services/trip_service.py` tidak diubah — hanya diekspos lewat endpoint HTTP baru.
+
+- `backend/main.py` sekarang berisi **FastAPI app** (`app = FastAPI()`), bukan lagi console app.
+- Console app dari Sesi 1 & 2 tetap tersedia di `backend/console_app.py` untuk dijalankan manual bila diperlukan.
+- Dua endpoint GET baru ditambahkan:
+
+| Method | Endpoint | Contoh Response |
+|--------|----------|------------------|
+| GET | `/api/v1/recommendations` | `["Tokyo Tower", "Mount Fuji", "Shibuya"]` |
+| GET | `/api/v1/transportations` | `["Bus", "Train", "Flight"]` |
+
+### Struktur Proyek
+
+```
+kelana-ai/
+├── README.md
+├── backend/
+│   ├── main.py            # FastAPI app (web service)
+│   ├── console_app.py     # console app (Sesi 1 & 2)
+│   ├── requirements.txt
+│   └── services/
+│       ├── __init__.py
+│       └── trip_service.py
+└── frontend/
+    └── .gitkeep
+```
+
+### Cara Menjalankan API
+
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+
+Lalu buka Swagger UI di [http://localhost:8000/docs](http://localhost:8000/docs) untuk mencoba endpoint secara interaktif.
+
+### Cara Menjalankan Console App (opsional)
+
+```bash
+cd backend
+python console_app.py
+```
+
 ## Roadmap
 
 - [x] Sesi 1: Trip Summary Generator (console app)
 - [x] Sesi 2: Recommendation Engine (layered architecture)
-- [ ] Sesi 3: (menyusul)
+- [x] Sesi 3: REST API dengan FastAPI
+- [ ] Sesi 4: (menyusul)

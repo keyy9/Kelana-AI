@@ -1,72 +1,49 @@
 """
-KelanaAI - Trip Summary & Recommendation Engine
-Sesi 2: Presentation layer (I/O) yang memanfaatkan business logic
-di services/trip_service.py.
+KelanaAI - REST API (FastAPI)
+Sesi 3: Web service layer yang mengekspos business logic dari
+services/trip_service.py sebagai endpoint REST API.
+
+Jalankan dengan:
+    uvicorn main:app --reload
 """
 
+from fastapi import FastAPI
+
 from services.trip_service import (
-    get_trip_category,
-    get_travel_season,
-    calculate_daily_budget,
     get_recommended_places,
+    get_transportation_options,
+)
+
+app = FastAPI(
+    title="KelanaAI API",
+    description="REST API untuk fitur Trip Summary & Recommendation Engine KelanaAI.",
+    version="0.3.0",
 )
 
 
-def get_trip_input():
-    """Meminta input interaktif dari pengguna dan melakukan konversi tipe data."""
-    destination = input("Masukkan destinasi (contoh: Japan): ")
-    country = input("Masukkan negara (contoh: Japan): ")
-
-    while True:
-        try:
-            days = int(input("Masukkan jumlah hari perjalanan: "))
-            break
-        except ValueError:
-            print("Input tidak valid. Jumlah hari harus berupa angka bulat (contoh: 5).")
-
-    while True:
-        try:
-            budget = float(input("Masukkan total budget: "))
-            break
-        except ValueError:
-            print("Input tidak valid. Budget harus berupa angka (contoh: 1500 atau 1500.50).")
-
-    currency = input("Masukkan mata uang (contoh: USD): ")
-    travel_month = input("Masukkan bulan keberangkatan (contoh: December): ")
-
-    return destination, country, days, budget, currency, travel_month
+@app.get("/")
+def read_root():
+    """Endpoint root sekadar untuk memastikan API berjalan."""
+    return {"message": "Selamat datang di KelanaAI API!"}
 
 
-def print_trip_summary(destination, country, days, budget, currency, travel_month):
-    """Mencetak ringkasan perjalanan lengkap dengan rekomendasi berbasis logika bisnis."""
-    category = get_trip_category(budget)
-    season = get_travel_season(travel_month)
-    daily_budget = calculate_daily_budget(budget, days)
-    places = get_recommended_places(destination)
+@app.get("/api/v1/recommendations")
+def get_recommendations():
+    """
+    Mengembalikan daftar rekomendasi tempat wisata.
 
-    print("\n==================================")
-    print("             KelanaAI")
-    print("==================================")
-    print(f"Destination : {destination}")
-    print(f"Days        : {days}")
-    print(f"Budget      : {budget:.0f} {currency}")
-    print(f"Category    : {category}")
-    print(f"Daily Budget: {daily_budget:.0f} {currency}/Day")
-    print(f"Travel Month: {travel_month}")
-    print(f"Season      : {season}")
-
-    print("\nRecommended Places")
-    for place in places:
-        print(f"- {place}")
-    print()
+    Response (contoh):
+        ["Tokyo Tower", "Mount Fuji", "Shibuya"]
+    """
+    return get_recommended_places("japan")
 
 
-def main():
-    """Fungsi utama untuk menjalankan alur aplikasi KelanaAI."""
-    print("Selamat datang di KelanaAI - Trip Summary Generator!\n")
-    destination, country, days, budget, currency, travel_month = get_trip_input()
-    print_trip_summary(destination, country, days, budget, currency, travel_month)
+@app.get("/api/v1/transportations")
+def get_transportations():
+    """
+    Mengembalikan daftar pilihan moda transportasi.
 
-
-if __name__ == "__main__":
-    main()
+    Response (contoh):
+        ["Bus", "Train", "Flight"]
+    """
+    return get_transportation_options()
