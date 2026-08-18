@@ -1,12 +1,20 @@
 """
-KelanaAI - Trip Summary Generator
-Sesi 1: Console App Sederhana untuk merangkum rencana perjalanan pengguna.
+KelanaAI - Trip Summary & Recommendation Engine
+Sesi 2: Presentation layer (I/O) yang memanfaatkan business logic
+di services/trip_service.py.
 """
+
+from services.trip_service import (
+    get_trip_category,
+    get_travel_season,
+    calculate_daily_budget,
+    get_recommended_places,
+)
 
 
 def get_trip_input():
     """Meminta input interaktif dari pengguna dan melakukan konversi tipe data."""
-    destination = input("Masukkan destinasi (contoh: Osaka): ")
+    destination = input("Masukkan destinasi (contoh: Japan): ")
     country = input("Masukkan negara (contoh: Japan): ")
 
     while True:
@@ -30,17 +38,27 @@ def get_trip_input():
 
 
 def print_trip_summary(destination, country, days, budget, currency, travel_month):
-    """Mencetak ringkasan perjalanan dengan format yang rapi menggunakan f-strings."""
-    print("\n========================")
-    print("       KelanaAI")
-    print("========================")
+    """Mencetak ringkasan perjalanan lengkap dengan rekomendasi berbasis logika bisnis."""
+    category = get_trip_category(budget)
+    season = get_travel_season(travel_month)
+    daily_budget = calculate_daily_budget(budget, days)
+    places = get_recommended_places(destination)
+
+    print("\n==================================")
+    print("             KelanaAI")
+    print("==================================")
     print(f"Destination : {destination}")
-    print(f"Country     : {country}")
     print(f"Days        : {days}")
-    print(f"Budget      : {budget:.2f} {currency}")
-    print(f"Currency    : {currency}")
+    print(f"Budget      : {budget:.0f} {currency}")
+    print(f"Category    : {category}")
+    print(f"Daily Budget: {daily_budget:.0f} {currency}/Day")
     print(f"Travel Month: {travel_month}")
-    print("========================\n")
+    print(f"Season      : {season}")
+
+    print("\nRecommended Places")
+    for place in places:
+        print(f"- {place}")
+    print()
 
 
 def main():

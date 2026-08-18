@@ -10,13 +10,27 @@ Fitur pertama yang dibangun adalah **Trip Summary Generator**, sebuah aplikasi k
 - Melakukan validasi & konversi tipe data (`int()` untuk jumlah hari, `float()` untuk budget).
 - Mencetak ringkasan perjalanan dalam format yang rapi menggunakan f-strings.
 
+## Sesi 2 — Recommendation Engine (Layered Architecture)
+
+Fitur kedua yang dibangun adalah **Recommendation Engine**, dengan pemisahan business logic ke dalam layer tersendiri:
+
+- `backend/services/trip_service.py` — business logic layer:
+  - `get_trip_category(budget)` — menentukan kategori (`Backpacker` / `Standard` / `Luxury`) berdasarkan budget.
+  - `get_travel_season(month)` — menentukan musim (`Peak Season` / `Holiday Season` / `Regular Season`) berdasarkan bulan.
+  - `calculate_daily_budget(budget, days)` — menghitung anggaran harian.
+  - `get_recommended_places(destination)` — mengembalikan `list` tempat rekomendasi berdasarkan destinasi.
+- `backend/main.py` — presentation layer: menangani input/output pengguna dan memanggil fungsi dari `services.trip_service`.
+
 ### Struktur Proyek
 
 ```
 kelana-ai/
 ├── README.md
 ├── backend/
-│   └── main.py
+│   ├── main.py
+│   └── services/
+│       ├── __init__.py
+│       └── trip_service.py
 └── frontend/
     └── .gitkeep
 ```
@@ -31,19 +45,25 @@ python main.py
 ### Contoh Output
 
 ```
-========================
-       KelanaAI
-========================
-Destination : Osaka
-Country     : Japan
+==================================
+             KelanaAI
+==================================
+Destination : Japan
 Days        : 5
-Budget      : 1500.00 USD
-Currency    : USD
+Budget      : 1500 USD
+Category    : Standard
+Daily Budget: 300 USD/Day
 Travel Month: December
-========================
+Season      : Peak Season
+
+Recommended Places
+- Tokyo Tower
+- Shibuya
+- Mount Fuji
 ```
 
 ## Roadmap
 
 - [x] Sesi 1: Trip Summary Generator (console app)
-- [ ] Sesi 2: (menyusul)
+- [x] Sesi 2: Recommendation Engine (layered architecture)
+- [ ] Sesi 3: (menyusul)
